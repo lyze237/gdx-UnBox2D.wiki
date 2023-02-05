@@ -1,0 +1,35 @@
+gdx-UnBox2D is available via maven or gradle, and provided via jitpack.io.
+
+0. Make sure to have Box2D [installed](https://libgdx.com/wiki/articles/dependency-management-with-gradle#box2d-gradle).
+
+1. Open or create `gradle.properties` in the root folder of your project, add the following line:
+```properties
+gdxUnBox2dVersion=VERSION
+```
+Check [JitPack](https://jitpack.io/#lyze237/gdx-UnBox2D) for the latest version and replacew `VERSION` with that one.
+
+2. Add the JitPack repo to your build file.
+```gradle
+allprojects {
+    repositories {
+        ...
+        maven { url 'https://jitpack.io' }
+    }
+}
+```
+
+3. Add the library to the core module inside your `build.gradle` file.
+```gradle
+project(":core") {
+    // ...
+
+    dependencies {
+        // ...
+        implementation "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion"
+    }
+}
+```
+
+## Html/Gwt Project
+
+Support for that will be added in a bit.
