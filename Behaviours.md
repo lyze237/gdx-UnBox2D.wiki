@@ -20,7 +20,7 @@ Each behaviour has a lot of methods you can override to control the game object.
 * `onDisable`: Gets called when the object gets disabled
 * `onDestroy`: Gets called when the object gets destroyed
 
-## Important: [There's a detailed description in the javadoc on when every method gets called and on what condition, so please check that out.](https://github.com/lyze237/gdx-UnBox2D/blob/main/src/main/java/dev/lyze/gdxUnBox2d/Behaviour.java)
+## Important: [There's a detailed description in the javadoc for every method, please check that out.](https://lyze237.github.io/gdx-UnBox2D/dev/lyze/gdxUnBox2d/Behaviour.html)
 
 ---
 
