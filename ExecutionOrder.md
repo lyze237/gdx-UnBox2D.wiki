@@ -1,5 +1,7 @@
 As mentioned already, execution order is copied from [Unity's execution order](https://docs.unity3d.com/Manual/ExecutionOrder.html).
 
+The following graph therefore shows a behaviours life cycle:
+
 ```mermaid
 graph TD
     subgraph Legend
