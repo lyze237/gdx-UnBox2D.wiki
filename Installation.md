@@ -32,4 +32,12 @@ project(":core") {
 
 ## Html/Gwt Project
 
-Support for that will be added in a bit.
+1. Add the gradle dependency to your html module:
+```gradle
+implementation "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion:sources"
+```
+
+2. Inherit the `.gwt.xml` file
+```xml
+<inherits name="dev.lyze.gdxUnBox2d"/>
+```
