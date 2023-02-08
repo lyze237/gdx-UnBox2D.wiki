@@ -4,10 +4,10 @@
 private UnBox unbox = new UnBox();
 ```
 
-2. Create some game objects. You can do that wherever you want including inside behaviours.
+2. Create some game objects. You can create new game objects wherever you want, even inside behaviours. BodyDefType specifies the Box2D Body.
 ```java
-var player = new GameObject(unbox);
-var enemy = new GameObject(unbox);
+var player = new GameObject(BodyDefType.NoBody, unbox);
+var enemy = new GameObject(BodyDefType.NoBody, unbox);
 ```
 
 3. Create some behaviours
