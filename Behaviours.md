@@ -24,6 +24,8 @@ Each behaviour has a lot of methods you can override to control the game object.
 
 ---
 
+UnBox2D renders behaviours based on a render order, you can overwrite the order by overwriting the `getRenderOrder` method in a Behaviour. The higher the number returned, the later the behaviour gets rendered.
+
 ### Example
 
 Two simple behaviours could look like this:
