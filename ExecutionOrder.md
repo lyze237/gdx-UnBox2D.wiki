@@ -2,7 +2,8 @@ As mentioned already, execution order is copied from [Unity's execution order](h
 
 The following graph therefore shows a behaviours life cycle:
 
-```mermaidgraph TD
+```mermaid
+graph TD
     subgraph Legend
     legendEnabled>Only When Game Object is Enabled]
     legendAlways[Runs Always]
