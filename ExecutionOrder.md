@@ -2,8 +2,7 @@ As mentioned already, execution order is copied from [Unity's execution order](h
 
 The following graph therefore shows a behaviours life cycle:
 
-```mermaid
-graph TD
+```mermaidgraph TD
     subgraph Legend
     legendEnabled>Only When Game Object is Enabled]
     legendAlways[Runs Always]
@@ -23,10 +22,10 @@ graph TD
     onCollisionStay ==> GameLogic
 
     subgraph GameLogic[Game Logic / Pre Render]
-    update>update] --> lateUpdate>lateUpdate]
+    update>update] --> lateUpdate>lateUpdate] --> adjustRenderOrder
     end
 
-    lateUpdate ==> Render
+    adjustRenderOrder ==> Render
 
     subgraph Render
     render>render] --> debugRender>debugRender]
@@ -45,6 +44,7 @@ graph TD
     style legendAlways fill:#1d252b
     style awake fill:#1d252b
     style onDestroy fill:#1d252b
+    style adjustRenderOrder fill:#1d252b
     
     style legendFirst fill:#150531
     style start fill:#150531
