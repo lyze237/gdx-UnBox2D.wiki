@@ -9,11 +9,11 @@ Each behaviour has a lot of methods you can override to control the game object.
 * `fixedUpdate`: Is used for physics steps, decoupled from frame rate and therefore runs at a constant speed on its own
 * `update`: Is called every frame
 * `lateUpdate`: Is called every frame after update
-* `onCollisionPreSolve`
-* `onCollisionPostSolve`
-* `onCollisionEnter`: Is called the first frame a collision occures 
-* `onCollisionStay`: Is called continuiously as long the collision occures
-* `onCollisionExit`: Is called when the collision finishes
+* [For Box2DGameObjects] `onCollisionPreSolve`
+* [For Box2DGameObjects] `onCollisionPostSolve`
+* [For Box2DGameObjects] `onCollisionEnter`: Is called the first frame a collision occures 
+* [For Box2DGameObjects] `onCollisionStay`: Is called continuiously as long the collision occures
+* [For Box2DGameObjects] `onCollisionExit`: Is called when the collision finishes
 * `render`: Used to draw something with a Batch every frame
 * `debugRender`: Used to draw something with a ShapeDrawer every frame
 * `onEnable`: Gets called when the object gets enabled
@@ -31,7 +31,6 @@ UnBox2D renders behaviours based on a render order, you can overwrite the order 
 Two simple behaviours could look like this:
 
 ```java
-
 public class SetupPlayerBehaviour extends BehaviourAdapter {
     public SetupPlayerBehaviour(GameObject gameObject) {
         super(gameObject);
@@ -77,5 +76,40 @@ public class MoveBehaviour extends BehaviourAdapter {
 }
 ```
 
-Those scripts would add a rectangle fixture to the game objects body and move it constantly to the right or left.
+Or for the Box2D version
+```java
+public abstract class CreateFixtureBehaviour extends BehaviourAdapter<Box2DGameObject> {
+    @Getter private Fixture fixture;
+    @Getter(AccessLevel.PROTECTED) private final FixtureDef fixtureDef;
 
+    /**
+     * Creates a fixture in awake.
+     * 
+     * @param gameObject The game object to attach to.
+     */
+    public CreateFixtureBehaviour(Box2DGameObject gameObject) {
+        this(new FixtureDef(), gameObject);
+    }
+
+    /**
+     * Creates a fixture in awake.
+     * 
+     * @param fixtureDef The fixture definition to use as template.
+     * @param gameObject The game object to attach to.
+     */
+    public CreateFixtureBehaviour(FixtureDef fixtureDef, Box2DGameObject gameObject) {
+        super(gameObject);
+
+        this.fixtureDef = fixtureDef;
+    }
+
+    protected void createAndAttachFixture(Shape shape) {
+        fixtureDef.shape = shape;
+
+        fixture = getGameObject().getBody().createFixture(fixtureDef);
+        shape.dispose();
+    }
+}
+```
+
+Those scripts would add a rectangle fixture to the game objects body and move it constantly to the right or left.
