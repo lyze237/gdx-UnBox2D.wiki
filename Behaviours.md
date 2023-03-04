@@ -9,11 +9,11 @@ Each behaviour has a lot of methods you can override to control the game object.
 * `fixedUpdate`: Is used for physics steps, decoupled from frame rate and therefore runs at a constant speed on its own
 * `update`: Is called every frame
 * `lateUpdate`: Is called every frame after update
-* [For Box2DGameObjects] `onCollisionPreSolve`
-* [For Box2DGameObjects] `onCollisionPostSolve`
-* [For Box2DGameObjects] `onCollisionEnter`: Is called the first frame a collision occures 
-* [For Box2DGameObjects] `onCollisionStay`: Is called continuiously as long the collision occures
-* [For Box2DGameObjects] `onCollisionExit`: Is called when the collision finishes
+* `onCollisionPreSolve`
+* `onCollisionPostSolve`
+* `onCollisionEnter`: Is called the first frame a collision occures 
+* `onCollisionStay`: Is called continuiously as long the collision occures
+* `onCollisionExit`: Is called when the collision finishes
 * `render`: Used to draw something with a Batch every frame
 * `debugRender`: Used to draw something with a ShapeDrawer every frame
 * `onEnable`: Gets called when the object gets enabled
@@ -44,7 +44,7 @@ public class SetupPlayerBehaviour extends BehaviourAdapter {
         var fixtureDef = new FixtureDef();
         fixtureDef.shape = shape;
 
-        getGameObject().getBody().createFixture(fixtureDef);
+        getGameObject().getBehaviour(Box2dBehaviour.class).getBody().createFixture(fixtureDef);
         shape.dispose();
     }
 }
@@ -62,14 +62,14 @@ public class MoveBehaviour extends BehaviourAdapter {
 
     @Override
     public void fixedUpdate() {
-        var position = getGameObject().getBody().getPosition();
+        var position = getGameObject().getBehaviour(Box2dBehaviour.class).getBody().getPosition();
 
         getGameObject().getBody().applyLinearImpulse(0.1f * (moveToRight ? -1 : 1), 0, position.x, position.y, true);
     }
 
     @Override
     public void update() {
-        var position = getGameObject().getBody().getPosition();
+        var position = getGameObject().getBehaviour(Box2dBehaviour.class).getBody().getPosition();
 
         System.out.println("Position: " + position);
     }
@@ -106,7 +106,7 @@ public abstract class CreateFixtureBehaviour extends BehaviourAdapter<Box2DGameO
     protected void createAndAttachFixture(Shape shape) {
         fixtureDef.shape = shape;
 
-        fixture = getGameObject().getBody().createFixture(fixtureDef);
+        fixture = getGameObject().getBehaviour(Box2dBehaviour.class).getBody().createFixture(fixtureDef);
         shape.dispose();
     }
 }

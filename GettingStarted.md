@@ -1,26 +1,20 @@
 1. Create an instance of the library.
 
-This can either be of type `UnBox` or `Box2DUnBox`. If you're using the Box2D version you can instantiate physics objects.
+The constructor contains the type of physics world you want to have. Either it's `NoPhysicsWorld()` or `Box2dPhysicsWorld()` or an implementation of your own.
 
 ```java
-private UnBox unbox = new UnBox();
+private UnBox unbox = new UnBox<>(new NoPhysicsWorld());
 ```
 
-2. Create some game objects. You can create new game objects wherever you want, even inside behaviours. BodyDefType specifies the Box2D Body.
+2. Create some game objects. You can create new game objects wherever you want, even inside behaviours.
 ```java
 var player = new GameObject(unbox);
 var enemy = new GameObject(unbox);
 ```
 
-Alternative for `Box2DUnBox`:
-```java
-var player = new Box2DGameObject(BodyDefType.DynamicBody, unbox);
-var enemy = new Box2DGameObject(BodyDefType.StaticBody, unbox);
-```
-
 3. Create some behaviours
 ```java
-public class FunBehaviour extends BehaviourAdapter<GameObject> { // You can specify a <T extends GameObject> if you want to work with a specific game object type. For example `Box2DGameObject`
+public class FunBehaviour extends BehaviourAdapter { 
     public FunBehaviour(GameObject gameObject) {
         super(gameObject);
     }
