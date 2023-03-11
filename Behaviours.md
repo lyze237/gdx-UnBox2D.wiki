@@ -4,7 +4,7 @@ Those can for example receive user input, control player positions, react on phy
 
 Each behaviour has a lot of methods you can override to control the game object.
 
-* `awake`: Is called when the script gets added to a behaviour
+* `awake`: Is called when the behaviour gets added to a game object
 * `start`: Is called the first frame the game object acts and is enabled
 * `fixedUpdate`: Is used for physics steps, decoupled from frame rate and therefore runs at a constant speed on its own
 * `update`: Is called every frame
