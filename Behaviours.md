@@ -64,7 +64,7 @@ public class MoveBehaviour extends BehaviourAdapter {
     public void fixedUpdate() {
         var position = getGameObject().getBehaviour(Box2dBehaviour.class).getBody().getPosition();
 
-        getGameObject().getBody().applyLinearImpulse(0.1f * (moveToRight ? -1 : 1), 0, position.x, position.y, true);
+        getGameObject().getBehaviour(Box2dBehaviour.class).getBody().applyLinearImpulse(0.1f * (moveToRight ? -1 : 1), 0, position.x, position.y, true);
     }
 
     @Override
