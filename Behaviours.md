@@ -68,7 +68,7 @@ public class MoveBehaviour extends BehaviourAdapter {
     }
 
     @Override
-    public void update() {
+    public void update(float delta) {
         var position = getGameObject().getBehaviour(Box2dBehaviour.class).getBody().getPosition();
 
         System.out.println("Position: " + position);
