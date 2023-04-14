@@ -9,11 +9,17 @@ Each behaviour has a lot of methods you can override to control the game object.
 * `fixedUpdate`: Is used for physics steps, decoupled from frame rate and therefore runs at a constant speed on its own
 * `update`: Is called every frame
 * `lateUpdate`: Is called every frame after update
-* `onCollisionPreSolve`
-* `onCollisionPostSolve`
-* `onCollisionEnter`: Is called the first frame a collision occures 
-* `onCollisionStay`: Is called continuiously as long the collision occures
-* `onCollisionExit`: Is called when the collision finishes
+* `onBox2dCollisionPreSolve`
+* `onDyn4jCollisionPreSolve`: Called before contact constraints are solved.
+* `onBox2dCollisionPostSolve`
+* `onDyn4jCollisionPostSolve`: Called after contacts have been solved.
+* `onBox2dCollisionEnter`: Is called the first frame a collision occures 
+* `onDyn4jCollisionEnter`: Called when two BodyFixtures begin to overlap, generating a contact point.
+* `onBox2dCollisionStay`: Is called continuiously as long the collision occures
+* `onDyn4jCollisionStay`: Called when two BodyFixtures remain in contact.
+* `onBox2dCollisionExit`: Is called when the collision finishes
+* `onDyn4jCollisionExit`: Called when two BodyFixtures begin to separate and the contact point is no longer valid.
+* `onDyn4jCollision`: Called after the ContactConstraint has been updated after collision detection, but before it's added to the solver to be solved.
 * `render`: Used to draw something with a Batch every frame
 * `debugRender`: Used to draw something with a ShapeDrawer every frame
 * `onEnable`: Gets called when the object gets enabled
@@ -28,7 +34,7 @@ UnBox2D renders behaviours based on a render order, you can overwrite the order 
 
 ### Example
 
-Two simple behaviours could look like this:
+Simple behaviours could look like this:
 
 ```java
 public class SetupPlayerBehaviour extends BehaviourAdapter {
@@ -76,7 +82,6 @@ public class MoveBehaviour extends BehaviourAdapter {
 }
 ```
 
-Or for the Box2D version
 ```java
 public abstract class CreateFixtureBehaviour extends BehaviourAdapter<Box2DGameObject> {
     @Getter private Fixture fixture;
@@ -112,4 +117,3 @@ public abstract class CreateFixtureBehaviour extends BehaviourAdapter<Box2DGameO
 }
 ```
 
-Those scripts would add a rectangle fixture to the game objects body and move it constantly to the right or left.
