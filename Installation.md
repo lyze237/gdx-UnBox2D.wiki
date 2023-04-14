@@ -1,6 +1,6 @@
 gdx-UnBox2D is available via maven or gradle, and provided via jitpack.io.
 
-0. Make sure that you have [Box2D](https://libgdx.com/wiki/articles/dependency-management-with-gradle#box2d-gradle) and [ShapeDrawer](https://github.com/earlygrey/shapedrawer) installed.
+0. Make sure that you have [Box2D](https://libgdx.com/wiki/articles/dependency-management-with-gradle#box2d-gradle) or [Dyn4j](https://github.com/lyze237/gdx-Dyn4j#libgdx-installation-instructions) and [ShapeDrawer](https://github.com/earlygrey/shapedrawer) installed.
 
 1. Open or create `gradle.properties` in the root folder of your project, add the following line:
 ```properties
