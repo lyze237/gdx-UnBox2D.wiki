@@ -1,6 +1,6 @@
 1. Create an instance of the library.
 
-The constructor contains the type of physics world you want to have. Either it's `NoPhysicsWorld()` or `Box2dPhysicsWorld()` or an implementation of your own.
+The constructor contains the type of physics world you want to have. Either it's `NoPhysicsWorld()`, `Box2dPhysicsWorld()` or `Dyn4jPhysicsWorld()` or an implementation of your own.
 
 ```java
 private UnBox unbox = new UnBox<>(new NoPhysicsWorld());
