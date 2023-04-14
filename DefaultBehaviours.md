@@ -4,3 +4,5 @@ There are a couple behaviours included in the library:
 * Fixture Creation
     * `CreateBoxFixtureBehaviour`: Creates a box fixture in awake and attaches it to the body of the game object
     * `CreateCircleFixtureBehaviour`: Creates a circle fixture in awake and attaches it to the body of the game object
+
+* `Dyn4jBehaviour`: Creates a Dyn4j body and attaches it to the physics world. (Note, once you've attached Fixtures you need to set the mass of the body)
