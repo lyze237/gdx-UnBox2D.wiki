@@ -1,6 +1,6 @@
 gdx-UnBox2D is available via maven or gradle, and provided via jitpack.io.
 
-0. Make sure that you have [Box2D](https://libgdx.com/wiki/articles/dependency-management-with-gradle#box2d-gradle) or [Dyn4j](https://github.com/lyze237/gdx-Dyn4j#libgdx-installation-instructions) and [ShapeDrawer](https://github.com/earlygrey/shapedrawer) installed.
+0. If you want install either [Box2D](https://libgdx.com/wiki/articles/dependency-management-with-gradle#box2d-gradle) or [Dyn4j](https://github.com/lyze237/gdx-Dyn4j#libgdx-installation-instructions).
 
 1. Open or create `gradle.properties` in the root folder of your project, add the following line:
 ```properties
@@ -25,7 +25,7 @@ project(":core") {
 
     dependencies {
         // ...
-        implementation "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion"
+        api "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion"
     }
 }
 ```
@@ -34,7 +34,7 @@ project(":core") {
 
 1. Add the gradle dependency to your html module:
 ```gradle
-implementation "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion:sources"
+api "com.github.lyze237:gdx-UnBox2D:$gdxUnBox2dVersion:sources"
 ```
 
 2. Inherit the `.gwt.xml` file
